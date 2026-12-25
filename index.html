@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#030806" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>冬夜星光</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="冬夜里的一棵小树，点亮看看。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="冬夜星光" />
+    <meta property="og:description" content="冬夜里的一棵小树，点亮看看。" />
+    <meta property="og:image" content="https://workermodel.github.io/winter-starlight/og-cover.jpg" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #030806;
+        color: #f7f3ea;
+        overscroll-behavior: none;
+      }
+    </style>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071913'/%3E%3Cpath d='M32 10l5.2 14.8L52 30l-14.8 5.2L32 50l-5.2-14.8L12 30l14.8-5.2z' fill='%23ecc979'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-EHIiPR5-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CJCv46bD.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BKRxpfQa.css">
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <div id="canvas-root" class="canvas-root" aria-label="冬夜星光"></div>
+
+      <!-- Opening Ritual: Solitary Floating Starlight Particle -> Spiral Genesis into Christmas Tree -->
+      <div id="ignition-gate" class="ignition-gate" role="dialog" aria-label="点亮冬夜星光">
+        <div class="ignition-gate__curtain" aria-hidden="true"></div>
+        <span class="ignition-gate__seed-fallback" aria-hidden="true"></span>
+        <div class="ignition-gate__card">
+          <p class="ignition-gate__eyebrow">DEC · 2026</p>
+          <h2 class="ignition-gate__title">冬夜星光</h2>
+          <button id="btn-ignite" class="ignition-gate__btn" type="button">
+            <span class="ignition-gate__btn-sheen" aria-hidden="true"></span>
+            <span class="ignition-gate__btn-text">✦ 轻触点亮</span>
+          </button>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var gate = document.getElementById('ignition-gate');
+          var btn = document.getElementById('btn-ignite');
+          if (!gate || !btn) return;
+          gate.addEventListener('click', function () {
+            if (!window.__treeAppReady) {
+              window.__earlyIgnite = true;
+              var t = btn.querySelector('.ignition-gate__btn-text');
+              if (t) t.textContent = '✦ 点亮中…';
+            }
+          });
+        })();
+      </script>
+
+      <!-- Editorial Stage Title -->
+      <header id="stage-title" class="stage-title" aria-live="polite">
+        <h1 id="stage-title-main" class="stage-title__main">Merry Christmas</h1>
+        <p id="stage-title-sub" class="stage-title__sub">DEC · 2026</p>
+      </header>
+
+      <!-- Active Carol Play-Along Compact Banner -->
+      <div id="carol-banner" class="carol-banner is-hidden" aria-live="polite">
+        <span class="carol-banner__icon" aria-hidden="true">♪</span>
+        <span id="carol-banner-text" class="carol-banner__text">平安夜 · 0 / 14 · 轻点树上亮环</span>
+      </div>
+
+      <!-- Minimal Top-Right Action Pills: Snowglobe, Fireworks & Wish Lantern -->
+      <div class="top-right-pills">
+        <div class="globe-pill-group">
+          <button id="btn-snowglobe" class="globe-pill-btn" type="button" title="罩上或收起水晶球">
+            <span aria-hidden="true">❄</span>
+            <span>水晶球</span>
+          </button>
+          <button
+            id="btn-shake-globe"
+            class="globe-pill-btn globe-pill-btn--shake is-hidden"
+            type="button"
+            title="摇一摇水晶球"
+          >
+            <span aria-hidden="true">✧</span>
+            <span>摇一摇</span>
+          </button>
+        </div>
+        <button id="btn-top-fireworks" class="wish-trigger" type="button" title="放几朵烟花">
+          <span aria-hidden="true">✺</span>
+          <span>放烟花</span>
+        </button>
+        <button id="btn-wish-open" class="wish-trigger" type="button" title="放一盏星灯">
+          <span aria-hidden="true">✦</span>
+          <span>放星灯</span>
+        </button>
+      </div>
+
+      <!-- Floating Wish Lantern Input Bar (Press-and-Hold Warm-Air Charging) -->
+      <form id="wish-bar" class="wish-bar is-hidden" autocomplete="off">
+        <input
+          id="input-wish"
+          class="wish-bar__input"
+          type="text"
+          maxlength="36"
+          placeholder="许个愿吧，只有你自己看得到"
+        />
+        <button id="btn-wish-submit" class="wish-bar__submit" type="submit" title="按住蓄满暖光，松手升空">
+          <span id="wish-submit-fill" class="wish-bar__submit-fill" aria-hidden="true"></span>
+          <span id="wish-submit-label" class="wish-bar__submit-label">按住放飞</span>
+        </button>
+        <button id="btn-wish-close" class="wish-bar__close" type="button" aria-label="关闭输入框">×</button>
+      </form>
+
+      <!-- On-Stage Tree Color-Paint & Carol Bar (Tree mode only) -->
+      <div id="prism-bar" class="prism-bar" aria-label="给树换色与弹曲">
+        <div id="pigment-dots" class="prism-bar__dots" role="group" aria-label="点树换色"></div>
+        <span class="prism-bar__sep" aria-hidden="true"></span>
+        <button id="btn-prism-flow" class="prism-bar__btn" type="button" title="让光色轻轻流动">
+          <span aria-hidden="true">◈</span>
+          <span>流光</span>
+        </button>
+        <button id="btn-carol-play" class="prism-bar__btn" type="button" title="跟着亮环弹一首圣诞歌">
+          <span aria-hidden="true">♪</span>
+          <span>弹曲</span>
+        </button>
+        <button id="btn-reset-paint" class="prism-bar__reset is-hidden" type="button" title="恢复原色">
+          ↺
+        </button>
+      </div>
+
+      <!-- Optional Camera PIP (shown only if user explicitly turns on camera gestures in drawer) -->
+      <aside id="camera-pip" class="camera-pip is-hidden" aria-label="手势预览窗">
+        <div class="camera-pip__viewport">
+          <video id="gesture-video" class="camera-pip__video" playsinline muted></video>
+          <canvas id="gesture-canvas" class="camera-pip__overlay" width="320" height="240"></canvas>
+        </div>
+        <div id="gesture-badge" class="camera-pip__badge">等待手势</div>
+      </aside>
+
+      <!-- Friend-First Zero-Permission Bottom Dock -->
+      <nav id="control-dock" class="control-dock" aria-label="主控制栏">
+        <button id="btn-mode" class="dock-btn" type="button" title="切换星海与圣诞树">
+          <svg class="dock-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M12 3l1.9 4.8L19 9.5l-4.2 3.1 1.4 5-4.2-2.7-4.2 2.7 1.4-5L5 9.5l5.1-1.7L12 3z" stroke-linejoin="round" />
+          </svg>
+          <span id="btn-mode-label" class="dock-btn__label">星海</span>
+        </button>
+
+        <button id="btn-wind" class="dock-btn" type="button" title="吹来一阵冬夜的风">
+          <svg class="dock-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M3 8h11a2.5 2.5 0 10-2.5-2.5M3 12h15a2.5 2.5 0 11-2.5 2.5M3 16h8a2 2 0 11-2 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="dock-btn__label">起风</span>
+        </button>
+
+        <button id="btn-music" class="dock-btn" type="button" title="播放或暂停八音盒">
+          <svg class="dock-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+          <span id="btn-music-label" class="dock-btn__label">音乐</span>
+        </button>
+
+        <button id="btn-drawer" class="dock-btn" type="button" aria-expanded="false" aria-controls="director-drawer" title="打开冬夜小匣">
+          <svg class="dock-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M4 7h10m4 0h2M4 12h4m4 0h8M4 17h12m4 0h0" stroke-linecap="round" />
+            <circle cx="16" cy="7" r="2" />
+            <circle cx="10" cy="12" r="2" />
+            <circle cx="18" cy="17" r="2" />
+          </svg>
+          <span class="dock-btn__label">更多</span>
+        </button>
+      </nav>
+
+      <!-- Pure Mode Subtle Wake Button -->
+      <button id="btn-exit-pure" class="pure-wake is-hidden" type="button" title="显示按钮">
+        显示按钮
+      </button>
+
+      <!-- Streamlined Friend-First Drawer ("冬夜小匣") -->
+      <aside id="director-drawer" class="director-drawer" aria-hidden="true" aria-label="冬夜小匣">
+        <div class="drawer-header">
+          <div>
+            <h2 class="drawer-header__title">冬夜小匣</h2>
+            <p class="drawer-header__sub">换个配色、切首歌，或者换换玩法</p>
+          </div>
+          <button id="btn-close-drawer" class="icon-close" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Section 1: Shape Morphs -->
+          <section class="drawer-section">
+            <div class="section-head">
+              <h3 class="section-title">换个形态</h3>
+            </div>
+            <div class="morph-grid">
+              <button class="morph-pill" type="button" data-morph="TREE">圣诞树</button>
+              <button class="morph-pill" type="button" data-morph="SCATTER">漫天星海</button>
+              <button class="morph-pill" type="button" data-morph="ORBIT">冬夜星环</button>
+              <button class="morph-pill" type="button" data-morph="TEXT">冬夜晶雪</button>
+            </div>
+          </section>
+
+          <!-- Section 2: Themes -->
+          <section class="drawer-section">
+            <div class="section-head">
+              <h3 class="section-title">换个配色</h3>
+            </div>
+            <div id="theme-list" class="theme-grid"></div>
+          </section>
+
+          <!-- Section 3: Built-In Music Box -->
+          <section class="drawer-section">
+            <div class="section-head">
+              <h3 class="section-title">八音盒</h3>
+            </div>
+            <div id="music-track-pills" class="track-pills" role="group" aria-label="切换八音盒曲目"></div>
+            <p id="audio-track-name" class="audio-track">平安夜 · 星夜八音盒</p>
+            <label class="slider-row">
+              <span>音量</span>
+              <input id="slider-volume" type="range" min="0" max="1" step="0.02" value="0.5" />
+              <output id="val-volume">50%</output>
+            </label>
+          </section>
+
+          <!-- Section 4: Optional Extras -->
+          <section class="drawer-section">
+            <div class="section-head">
+              <h3 class="section-title">更多小玩法</h3>
+            </div>
+            <div class="action-grid">
+              <div class="action-row-2">
+                <button id="btn-breath" class="secondary-btn" type="button">
+                  <span id="btn-breath-label">麦克风吹气</span>
+                </button>
+                <button id="btn-gesture" class="secondary-btn" type="button">
+                  <span id="btn-gesture-label">摄像头手势</span>
+                </button>
+              </div>
+              <p class="drawer-note">可选 · 声音与画面只在你的设备本地处理</p>
+              <div class="action-row-3">
+                <button id="btn-replay-ignition" class="secondary-btn" type="button">重看开场</button>
+                <button id="btn-pure" class="secondary-btn" type="button">纯净画面</button>
+                <button id="btn-wallpaper" class="secondary-btn" type="button">存成壁纸</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Frameless Starlight Blessing Floating Directly in the Open Snowing Night Sky -->
+      <div
+        id="greeting-card-overlay"
+        class="blessing-sky is-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="冬夜星尘祝福"
+        aria-hidden="true"
+      >
+        <div class="blessing-sky__motes" aria-hidden="true">
+          <span class="blessing-mote blessing-mote--1"></span>
+          <span class="blessing-mote blessing-mote--2"></span>
+          <span class="blessing-mote blessing-mote--3"></span>
+          <span class="blessing-mote blessing-mote--4"></span>
+          <span class="blessing-mote blessing-mote--5"></span>
+          <span class="blessing-mote blessing-mote--6"></span>
+        </div>
+        <div class="blessing-sky__content">
+          <span class="blessing-sky__spark" aria-hidden="true">✦</span>
+          <p id="greeting-card-body" class="blessing-sky__body"></p>
+        </div>
+        <p class="blessing-sky__hint">轻点夜空散去</p>
+      </div>
+
+      <!-- Soft Floating Whisper when she taps a wish lantern in the night sky -->
+      <div id="wish-whisper" class="wish-whisper is-hidden" aria-live="polite"></div>
+
+      <!-- Quiet Toast Notification -->
+      <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+    </div>
+
+  </body>
+</html>
